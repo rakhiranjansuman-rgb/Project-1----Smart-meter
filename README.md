@@ -113,3 +113,43 @@ int main()
     cout << "Hello World";
     return 0;
 }
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    float voltage, current;
+    float power, energy, bill;
+    float hours, rate = 6.0;
+
+    cout << "SMART METER SYSTEM" << endl;
+
+    cout << "Enter Voltage (V): ";
+    cin >> voltage;
+
+    cout << "Enter Current (A): ";
+    cin >> current;
+
+    cout << "Enter Usage Hours: ";
+    cin >> hours;
+
+    // Calculate power
+    power = voltage * current;
+
+    // Calculate energy in kWh
+    energy = (power * hours) / 1000;
+
+    // Calculate electricity bill
+    bill = energy * rate;
+
+    cout << "\n--- SMART METER READING ---" << endl;
+
+    cout << "Voltage = " << voltage << " V" << endl;
+    cout << "Current = " << current << " A" << endl;
+    cout << "Power = " << power << " W" << endl;
+    cout << "Energy = " << energy << " kWh" << endl;
+    cout << "Electricity Bill = Rs. " << bill << endl;
+
+    return 0;
+}
