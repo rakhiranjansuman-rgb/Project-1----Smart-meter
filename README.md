@@ -151,5 +151,268 @@ int main()
     cout << "Energy = " << energy << " kWh" << endl;
     cout << "Electricity Bill = Rs. " << bill << endl;
 
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+class SmartEnergyMeter {
+private:
+    vector<double> units;
+    double rate;
+
+public:
+    SmartEnergyMeter() {
+        rate = 6.50;  // Electricity rate per unit
+    }
+
+    // Enter daily electricity consumption
+    void inputReadings() {
+        int n;
+
+        cout << "\nEnter number of days (5 to 30): ";
+        cin >> n;
+
+        if (n < 5 || n > 30) {
+            cout << "Please enter between 5 and 30 days.\n";
+            return;
+        }
+
+        units.clear();
+
+        for (int i = 0; i < n; i++) {
+            double reading;
+
+            cout << "Enter electricity units for Day "
+                 << i + 1 << ": ";
+            cin >> reading;
+
+            if (reading < 0) {
+                cout << "Invalid reading. Enter again.\n";
+                i--;
+                continue;
+            }
+
+            units.push_back(reading);
+        }
+
+        cout << "\nReadings saved successfully!\n";
+    }
+
+    // Calculate total electricity consumption
+    double totalUnits() {
+        double total = 0;
+
+        for (double u : units) {
+            total += u;
+        }
+
+        return total;
+    }
+
+    // Calculate electricity bill
+    void calculateBill() {
+        if (units.empty()) {
+            cout << "\nPlease enter readings first.\n";
+            return;
+        }
+
+        double total = totalUnits();
+        double bill = total * rate;
+
+        cout << "\n------ ELECTRICITY BILL ------\n";
+        cout << "Total Units: " << total << " kWh\n";
+        cout << "Rate per Unit: Rs. " << rate << "\n";
+        cout << "Total Bill: Rs. "
+             << bill << "\n";
+    }
+
+    // AI-based prediction using Linear Regression
+    void predictConsumption() {
+        int n = units.size();
+
+        if (n < 2) {
+            cout << "\nEnter at least 2 readings.\n";
+            return;
+        }
+
+        double sumX = 0, sumY = 0;
+        double sumXY = 0, sumX2 = 0;
+
+        for (int i = 0; i < n; i++) {
+            double x = i + 1;
+            double y = units[i];
+
+            sumX += x;
+            sumY += y;
+            sumXY += x * y;
+            sumX2 += x * x;
+        }
+
+        double denominator =
+            n * sumX2 - sumX * sumX;
+
+        if (denominator == 0) {
+            cout << "Prediction not possible.\n";
+            return;
+        }
+
+        double slope =
+            (n * sumXY - sumX * sumY) / denominator;
+
+        double intercept =
+            (sumY - slope * sumX) / n;
+
+        double prediction =
+            intercept + slope * (n + 1);
+
+        if (prediction < 0)
+            prediction = 0;
+
+        cout << "\n------ AI PREDICTION ------\n";
+
+        cout << "Predicted consumption for next day: "
+             << fixed << setprecision(2)
+             << prediction << " kWh\n";
+
+        cout << "Predicted electricity cost: Rs. "
+             << prediction * rate << "\n";
+    }
+
+    // Detect abnormal energy consumption
+    void detectAnomaly() {
+        int n = units.size();
+
+        if (n < 2) {
+            cout << "\nEnter at least 2 readings.\n";
+            return;
+        }
+
+        double sum = 0;
+
+        for (double u : units)
+            sum += u;
+
+        double mean = sum / n;
+
+        double variance = 0;
+
+        for (double u : units) {
+            variance += (u - mean) * (u - mean);
+        }
+
+        variance /= n;
+
+        double standardDeviation = sqrt(variance);
+
+        double threshold = mean + 2 * standardDeviation;
+
+        cout << "\n------ ANOMALY DETECTION ------\n";
+
+        cout << "Average consumption: "
+             << mean << " kWh\n";
+
+        cout << "Abnormal usage threshold: "
+             << threshold << " kWh\n";
+
+        bool found = false;
+
+        for (int i = 0; i < n; i++) {
+            if (units[i] > threshold) {
+                cout << "ALERT! High consumption on Day "
+                     << i + 1 << ": "
+                     << units[i] << " kWh\n";
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            cout << "No abnormal consumption detected.\n";
+        }
+    }
+
+    // Display complete energy report
+    void displayReport() {
+        if (units.empty()) {
+            cout << "\nPlease enter readings first.\n";
+            return;
+        }
+
+        cout << "\n====== ENERGY REPORT ======\n";
+
+        for (int i = 0; i < units.size(); i++) {
+            cout << "Day " << i + 1 << ": "
+                 << units[i] << " kWh\n";
+        }
+
+        cout << "---------------------------\n";
+        cout << "Total Consumption: "
+             << totalUnits() << " kWh\n";
+
+        cout << "Average Daily Usage: "
+             << totalUnits() / units.size()
+             << " kWh\n";
+
+        cout << "Estimated Bill: Rs. "
+             << totalUnits() * rate << "\n";
+    }
+};
+
+int main() {
+    SmartEnergyMeter meter;
+    int choice;
+
+    do {
+        cout << "\n================================\n";
+        cout << " AI-BASED SMART ENERGY METER\n";
+        cout << "================================\n";
+
+        cout << "1. Enter Electricity Readings\n";
+        cout << "2. Calculate Electricity Bill\n";
+        cout << "3. AI Energy Prediction\n";
+        cout << "4. Detect Abnormal Consumption\n";
+        cout << "5. Display Energy Report\n";
+        cout << "6. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                meter.inputReadings();
+                break;
+
+            case 2:
+                meter.calculateBill();
+                break;
+
+            case 3:
+                meter.predictConsumption();
+                break;
+
+            case 4:
+                meter.detectAnomaly();
+                break;
+
+            case 5:
+                meter.displayReport();
+                break;
+
+            case 6:
+                cout << "\nThank you for using Smart Energy Meter!\n";
+                break;
+
+            default:
+                cout << "\nInvalid choice! Try again.\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
+
     return 0;
 }
