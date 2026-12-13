@@ -1734,3 +1734,40 @@ int main() {
 
     return 0;
 }
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    float voltage, current, power;
+    float energy, bill;
+
+    cout << "AI Based Smart Energy Meter" << endl;
+
+    cout << "Enter Voltage: ";
+    cin >> voltage;
+
+    cout << "Enter Current: ";
+    cin >> current;
+
+    power = voltage * current;
+
+    cout << "Power = " << power << " Watts" << endl;
+
+    cout << "Enter Energy in kWh: ";
+    cin >> energy;
+
+    bill = energy * 6.50;
+
+    cout << "Energy Consumption = "
+         << energy << " kWh" << endl;
+
+    cout << "Electricity Bill = Rs. "
+         << bill << endl;
+
+    if (power > 1000) {
+        cout << "Warning: High Power Usage!";
+    }
+
+    return 0;
+}
