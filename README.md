@@ -1374,6 +1374,54 @@ public:
 
         bool found = false;
 
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+    float voltage, current;
+    float power, energy;
+    float hours, bill;
+    float rate = 6.0;
+
+    cout << "================================\n";
+    cout << "     SMART ENERGY METER\n";
+    cout << "================================\n";
+
+    cout << "Enter Voltage (V): ";
+    cin >> voltage;
+
+    cout << "Enter Current (A): ";
+    cin >> current;
+
+    cout << "Enter Usage Time (Hours): ";
+    cin >> hours;
+
+    // Calculate electrical power
+    power = voltage * current;
+
+    // Calculate energy in kWh
+    energy = (power * hours) / 1000;
+
+    // Calculate electricity bill
+    bill = energy * rate;
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n===== METER READING =====\n";
+    cout << "Voltage: " << voltage << " V\n";
+    cout << "Current: " << current << " A\n";
+    cout << "Power: " << power << " W\n";
+    cout << "Energy: " << energy << " kWh\n";
+    cout << "Rate: Rs. " << rate << " per unit\n";
+    cout << "Total Bill: Rs. " << bill << "\n";
+
+    cout << "=========================\n";
+
+    return 0;
+}
+
         for (int i = 0; i < n; i++) {
             if (units[i] > threshold) {
                 cout << "ALERT! High consumption on Day "
