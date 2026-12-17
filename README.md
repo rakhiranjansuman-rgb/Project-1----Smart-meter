@@ -1819,3 +1819,111 @@ int main() {
 
     return 0;
 }
+
+#include <PZEM004Tv30.h>
+#include <SoftwareSerial.h>
+#include <LiquidCrystal_I2C.h>
+
+// PZEM sensor connections
+SoftwareSerial pzemSerial(10, 11);
+PZEM004Tv30 pzem(pzemSerial);
+
+// LCD address
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Electricity rate per unit
+float rate = 6.50;
+
+void setup()
+{
+  Serial.begin(9600);
+
+  lcd.init();
+  lcd.backlight();
+
+  lcd.setCursor(0, 0);
+  lcd.print("SMART ENERGY");
+  lcd.setCursor(0, 1);
+  lcd.print("METER PROJECT");
+
+  delay(2000);
+  lcd.clear();
+}
+
+void loop()
+{
+  float voltage = pzem.voltage();
+  float current = pzem.current();
+  float power = pzem.power();
+  float energy = pzem.energy();
+
+  // Check sensor readings
+  if (isnan(voltage) || isnan(current) ||
+      isnan(power) || isnan(energy))
+  {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Sensor Error");
+    Serial.println("Unable to read sensor");
+    delay(2000);
+    return;
+  }
+
+  // Calculate electricity bill
+  float bill = energy * rate;
+
+  // Display voltage and current
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("V:");
+  lcd.print(voltage, 1);
+
+  lcd.setCursor(9, 0);
+  lcd.print("I:");
+  lcd.print(current, 2);
+
+  // Display power
+  lcd.setCursor(0, 1);
+  lcd.print("Power:");
+  lcd.print(power, 0);
+  lcd.print("W");
+
+  delay(2500);
+
+  // Display energy
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Unit:");
+  lcd.print(energy, 3);
+  lcd.print("kWh");
+
+  // Display bill
+  lcd.setCursor(0, 1);
+  lcd.print("Bill:Rs ");
+  lcd.print(bill, 2);
+
+  // Serial monitor output
+  Serial.println("SMART ENERGY METER");
+  Serial.print("Voltage: ");
+  Serial.print(voltage);
+  Serial.println(" V");
+
+  Serial.print("Current: ");
+  Serial.print(current);
+  Serial.println(" A");
+
+  Serial.print("Power: ");
+  Serial.print(power);
+  Serial.println(" W");
+
+  Serial.print("Energy: ");
+  Serial.print(energy);
+  Serial.println(" kWh");
+
+  Serial.print("Electricity Bill: Rs ");
+  Serial.println(bill);
+
+  Serial.println("-------------------");
+
+  delay(2500);
+}
