@@ -1923,6 +1923,95 @@ void loop()
   Serial.print("Electricity Bill: Rs ");
   Serial.println(bill);
 
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <PZEM004Tv30.h>
+#include <SoftwareSerial.h>
+
+// LCD address and dimensions
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// PZEM communication pins
+SoftwareSerial pzemSerial(10, 11);
+PZEM004Tv30 pzem(pzemSerial);
+
+void setup() {
+  Serial.begin(9600);
+
+  lcd.init();
+  lcd.backlight();
+
+  lcd.setCursor(0, 0);
+  lcd.print("SMART ENERGY");
+  lcd.setCursor(0, 1);
+  lcd.print("METER PROJECT");
+
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+
+  float voltage = pzem.voltage();
+  float current = pzem.current();
+  float power = pzem.power();
+  float energy = pzem.energy();
+  float frequency = pzem.frequency();
+  float pf = pzem.pf();
+
+  if (isnan(voltage) || isnan(current)) {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Sensor Error");
+    Serial.println("PZEM connection error");
+    delay(2000);
+    return;
+  }
+
+  // Display voltage and current
+  lcd.setCursor(0, 0);
+  lcd.print("V:");
+  lcd.print(voltage, 1);
+  lcd.print(" I:");
+  lcd.print(current, 2);
+  lcd.print(" ");
+
+  // Display power
+  lcd.setCursor(0, 1);
+  lcd.print("Power:");
+  lcd.print(power, 1);
+  lcd.print("W ");
+
+  // Serial monitor output
+  Serial.println("SMART ENERGY METER");
+  Serial.print("Voltage: ");
+  Serial.print(voltage);
+  Serial.println(" V");
+
+  Serial.print("Current: ");
+  Serial.print(current);
+  Serial.println(" A");
+
+  Serial.print("Power: ");
+  Serial.print(power);
+  Serial.println(" W");
+
+  Serial.print("Energy: ");
+  Serial.print(energy);
+  Serial.println(" kWh");
+
+  Serial.print("Frequency: ");
+  Serial.print(frequency);
+  Serial.println(" Hz");
+
+  Serial.print("Power Factor: ");
+  Serial.println(pf);
+
+  Serial.println("------------------");
+
+  delay(2000);
+}
+
   Serial.println("-------------------");
 
   delay(2500);
